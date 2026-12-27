@@ -8,6 +8,8 @@ import type {
   User,
 } from './types';
 
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+
 export class ApiError extends Error {
   constructor(
     public readonly status: number,
@@ -30,7 +32,7 @@ async function requestJson<T>(
     headers.set('Authorization', `Bearer ${token}`);
   }
 
-  const res = await fetch(url, { ...options, headers });
+  const res = await fetch(`${API_BASE}${url}`, { ...options, headers });
   const data = (await res.json().catch(() => ({}))) as { error?: string } & T;
   if (!res.ok) {
     throw new ApiError(res.status, data.error || `Request failed (${res.status})`);

@@ -20,7 +20,7 @@ async function bootstrap(): Promise<void> {
   await seedDatabase();
 
   const app = express();
-  app.use(cors());
+  app.use(cors({ origin: config.frontendUrl ? config.frontendUrl.split(',').map((s) => s.trim()) : true }));
   app.use(express.json({ limit: '100kb' }));
 
   const server = http.createServer(app);

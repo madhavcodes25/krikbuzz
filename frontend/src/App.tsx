@@ -161,7 +161,8 @@ export function App() {
       setConnState(attempt === 0 ? 'connecting' : 'reconnecting');
 
       const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-      const wsUrl = `${proto}//${window.location.host}/ws?matchId=${encodeURIComponent(selectedMatchId)}&since=${lastSeqRef.current}`;
+      const wsBase = (import.meta.env.VITE_WS_BASE_URL || `${proto}//${window.location.host}`).replace(/\/+$/, '');
+      const wsUrl = `${wsBase}/ws?matchId=${encodeURIComponent(selectedMatchId)}&since=${lastSeqRef.current}`;
       ws = new WebSocket(wsUrl);
 
       ws.onopen = () => {

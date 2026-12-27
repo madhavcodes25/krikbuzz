@@ -51,6 +51,21 @@ Real-time ball-by-ball cricket scoreboard, over-bucket prediction game, moderate
    npm test
    ```
 
+## Deploying on Render + Neon + Vercel
+
+1. **Neon (PostgreSQL)**:
+   - Copy your Neon connection string (`postgres://...sslmode=require`) and run `npm run migrate && npm run seed` once against it.
+2. **Render (Backend + WebSocket)**:
+   - Connect this repository on Render using [render.yaml](render.yaml).
+   - Set `DATABASE_URL` (Neon URL), `FRONTEND_URL` (your Vercel URL, e.g. `https://krikbuzz-live.vercel.app`), and optionally `GEMINI_API_KEY`.
+   - Render builds the workspace and starts the server with health check `/api/health`.
+3. **Vercel (Frontend)**:
+   - Import the repository on Vercel with **Root Directory** set to `frontend` (uses [frontend/vercel.json](frontend/vercel.json)).
+   - Set environment variables:
+     - `VITE_API_BASE_URL=https://<your-render-service>.onrender.com`
+     - `VITE_WS_BASE_URL=wss://<your-render-service>.onrender.com`
+   - Deploy.
+
 ## Environment Variables
 
 | Variable | Default | Purpose |

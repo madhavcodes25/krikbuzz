@@ -8,6 +8,7 @@ dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 export const config = {
   port: Number(process.env.PORT) || 3000,
   nodeEnv: process.env.NODE_ENV || 'development',
+  frontendUrl: process.env.FRONTEND_URL?.trim() || '',
   databaseUrl:
     process.env.DATABASE_URL || 'postgres://postgres:postgres@localhost:5432/krikbuzz',
   jwtSecret: process.env.JWT_SECRET || 'dev-insecure-jwt-secret-change-in-prod',
