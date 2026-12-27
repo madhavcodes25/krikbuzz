@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { ApiError, login, signup } from '../api';
 import type { User } from '../types';
 
@@ -16,7 +16,7 @@ export function AuthModal({ initialMode, onClose, onSuccess }: AuthModalProps) {
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  async function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError(null);
     setSubmitting(true);
@@ -66,7 +66,7 @@ export function AuthModal({ initialMode, onClose, onSuccess }: AuthModalProps) {
                 className="input"
                 type="text"
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onChange={(e: ChangeEvent<HTMLInputElement>) => setName(e.target.value)}
                 required
                 autoComplete="name"
               />
@@ -80,7 +80,7 @@ export function AuthModal({ initialMode, onClose, onSuccess }: AuthModalProps) {
               className="input"
               type="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
               required
               autoComplete="email"
             />
@@ -93,7 +93,7 @@ export function AuthModal({ initialMode, onClose, onSuccess }: AuthModalProps) {
               className="input"
               type="password"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={(e: ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
               required
               minLength={6}
               autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
