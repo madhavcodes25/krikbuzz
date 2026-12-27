@@ -59,9 +59,9 @@ Real-time ball-by-ball cricket scoreboard, over-bucket prediction game, moderate
 | `NODE_ENV` | `development` | Environment mode |
 | `DATABASE_URL` | `postgres://postgres:postgres@localhost:5432/krikbuzz` | PostgreSQL connection string |
 | `JWT_SECRET` | dev fallback | Secret for HS256 JWT signing/verification |
-| `OPENAI_API_KEY` | empty | Optional API key for LLM commentary, moderation, and Ask the Match |
-| `OPENAI_MODEL` | `gpt-4o-mini` | Chat completions model |
-| `OPENAI_BASE_URL` | `https://api.openai.com/v1` | OpenAI-compatible API base URL |
+| `GEMINI_API_KEY` | empty | Optional Google AI Studio API key (free tier) for commentary, moderation, and Ask the Match |
+| `GEMINI_MODEL` | `gemini-3.5-flash` | Gemini model name |
+| `GEMINI_BASE_URL` | `https://generativelanguage.googleapis.com/v1beta/openai` | Gemini OpenAI-compatible API base URL |
 
 ## Seeded Test Logins
 

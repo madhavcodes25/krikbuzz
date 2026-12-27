@@ -11,6 +11,11 @@ export const config = {
   databaseUrl:
     process.env.DATABASE_URL || 'postgres://postgres:postgres@localhost:5432/krikbuzz',
   jwtSecret: process.env.JWT_SECRET || 'dev-insecure-jwt-secret-change-in-prod',
+  geminiApiKey: process.env.GEMINI_API_KEY?.trim() || '',
+  geminiModel: process.env.GEMINI_MODEL?.trim() || 'gemini-3.5-flash',
+  geminiBaseUrl:
+    process.env.GEMINI_BASE_URL?.trim().replace(/\/+$/, '') ||
+    'https://generativelanguage.googleapis.com/v1beta/openai',
   openAiApiKey: process.env.OPENAI_API_KEY?.trim() || '',
   openAiModel: process.env.OPENAI_MODEL?.trim() || 'gpt-4o-mini',
   openAiBaseUrl:

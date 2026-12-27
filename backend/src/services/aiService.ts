@@ -15,25 +15,44 @@ export interface ModerationResult {
   reason?: string;
 }
 
-async function callOpenAiChat(
+function getLlmConfig(): { apiKey: string; model: string; baseUrl: string } | null {
+  if (config.geminiApiKey) {
+    return {
+      apiKey: config.geminiApiKey,
+      model: config.geminiModel,
+      baseUrl: config.geminiBaseUrl,
+    };
+  }
+  if (config.openAiApiKey) {
+    return {
+      apiKey: config.openAiApiKey,
+      model: config.openAiModel,
+      baseUrl: config.openAiBaseUrl,
+    };
+  }
+  return null;
+}
+
+async function callLlmChat(
   systemPrompt: string,
   userPrompt: string,
   maxTokens: number = 140,
 ): Promise<string | null> {
-  if (!config.openAiApiKey) return null;
+  const llm = getLlmConfig();
+  if (!llm) return null;
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 3000);
 
   try {
-    const response = await fetch(`${config.openAiBaseUrl}/chat/completions`, {
+    const response = await fetch(`${llm.baseUrl}/chat/completions`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${config.openAiApiKey}`,
+        Authorization: `Bearer ${llm.apiKey}`,
       },
       body: JSON.stringify({
-        model: config.openAiModel,
+        model: llm.model,
         temperature: 0.2,
         max_tokens: maxTokens,
         messages: [
@@ -63,11 +82,11 @@ export async function moderateChatMessage(text: string): Promise<ModerationResul
     }
   }
 
-  if (!config.openAiApiKey) {
+  if (!getLlmConfig()) {
     return { flagged: false };
   }
 
-  const verdict = await callOpenAiChat(
+  const verdict = await callLlmChat(
     'You are a sports chat moderator. Reply ONLY with "FLAGGED" if the message contains harassment, hate speech, slurs, threats, or severe profanity; otherwise reply ONLY with "OK".',
     text,
     10,
@@ -95,7 +114,7 @@ export async function generateGroundedCommentary(ball: BallRecord): Promise<stri
     dismissedPlayer: ball.dismissedPlayer,
   };
 
-  const llmLine = await callOpenAiChat(
+  const llmLine = await callLlmChat(
     'You are a concise cricket broadcast commentator. Write ONE crisp sentence (max 22 words) describing ONLY the delivery facts provided. Never invent scores, speeds, or match context not in the JSON.',
     JSON.stringify(structuredFacts),
     60,
@@ -215,7 +234,7 @@ export async function answerMatchQuestion(
     recentBalls: recentRes.rows,
   };
 
-  const llmAnswer = await callOpenAiChat(
+  const llmAnswer = await callLlmChat(
     'You are a strictly grounded cricket stats assistant. Answer the user question using ONLY the provided JSON match facts. Never invent stats, players, or historical records. If the provided JSON does not contain enough information to answer, explicitly say: "I cannot answer that from the stored match data."',
     `Facts:\n${JSON.stringify(facts)}\n\nQuestion: ${question}`,
     200,
